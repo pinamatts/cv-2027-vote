@@ -35,7 +35,7 @@ h2{font-size:24px;margin:0 0 6px;font-weight:800;color:var(--navy)}
 .opt:hover{border-color:#B9C6DC}
 .opt input{position:absolute;opacity:0;pointer-events:none}
 .opt .art{height:190px;display:flex;align-items:center;justify-content:center;background:#fff}
-.opt .art img{max-height:100%;width:auto}
+.opt .art img{max-height:100%;max-width:100%;width:auto}
 .opt .num{font-weight:800;color:var(--blue);font-size:15px}
 .opt h3{margin:0;font-size:19px}
 .opt p{margin:0;color:var(--muted);font-size:14.5px}
@@ -45,8 +45,10 @@ h2{font-size:24px;margin:0 0 6px;font-weight:800;color:var(--navy)}
 .pick::before{content:"";width:18px;height:18px;border-radius:50%;border:2px solid var(--navy);box-sizing:border-box}
 .opt:has(input:checked) .pick::before{background:var(--navy);box-shadow:inset 0 0 0 3px #fff}
 .tag{display:inline-block;font-size:12px;font-weight:700;color:var(--navy);background:#FDF3C4;border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:middle}
-.words{grid-template-columns:repeat(4,minmax(0,1fr))}
-.words .art{height:140px}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opt p.w{color:var(--navy);font-weight:700;margin-top:-6px}
+.formats{display:grid;grid-template-columns:1fr 1.4fr 1.4fr;gap:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;align-items:center}
+.formats img{width:100%;max-height:150px;object-fit:contain}
 form.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .field{display:flex;flex-direction:column;gap:6px}
 .field.full{grid-column:1/-1}
@@ -74,58 +76,58 @@ button:disabled{opacity:.6;cursor:wait}
 .c p{margin:8px 0 0;white-space:pre-wrap}
 footer{padding:40px 0 50px;color:var(--muted);font-size:13.5px}
 footer a{color:var(--navy)}
-@media (max-width:820px){.idea{grid-template-columns:1fr}.words{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:620px){.grid{grid-template-columns:1fr}form.card{grid-template-columns:1fr}.bar{grid-template-columns:110px 1fr 36px}.opt .art{height:160px}}
+@media (max-width:820px){.idea{grid-template-columns:1fr}.three{grid-template-columns:repeat(2,minmax(0,1fr))}.formats{grid-template-columns:1fr}}
+@media (max-width:620px){.grid,.three{grid-template-columns:1fr}form.card{grid-template-columns:1fr}.bar{grid-template-columns:110px 1fr 36px}.opt .art{height:160px}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <img class="jci" src="assets/jci-philippines-white.png" alt="JCI Philippines">
   <h1>Collective Vision<br>Central Visayas 2027</h1>
-  <p>The regional theme logo, for your review and vote. Pick the version you want as the region's main logo, confirm the year's word, and leave any remarks. You can change your vote at any time before voting closes.</p>
+  <p>Six options for the regional theme logo, for your review and vote. Pick one and leave your remarks. You can change your vote at any time before voting closes.</p>
 </div></header>
 
 <main class="wrap">
 <section>
-  <h2>The idea</h2>
-  <p class="lead">One mark that reads three ways: CV for Central Visayas, Collective Vision for the theme, and a music note for Duyog.</p>
+  <h2>What every option shares</h2>
+  <p class="lead">Six ways to draw one regional mark. Each one is CV: Central Visayas, which also reads as Collective Vision, the 2027 theme.</p>
   <div class="idea">
-    <div class="art"><img src="assets/symbol-colour.svg" alt="The CV mark: a navy C, a blue V and a yellow music note between them" width="420" height="420"></div>
+    <div class="art"><img src="assets/art-dee.svg" alt="The CV mark with a yellow d" width="420" height="420"></div>
     <ul class="key">
-      <li><span class="sw" style="background:#1F4789"></span><div><b>C, in JCI Navy: Central.</b><p>A full, round letter, like the region seated at one table.</p></div></li>
-      <li><span class="sw" style="background:#0097D7"></span><div><b>V, in JCI Blue: Visayas, and Vision.</b><p>JCI's own main colour. Its arms open upward, looking ahead together.</p></div></li>
-      <li><span class="sw" style="background:#EFC40F"></span><div><b>The note, in JCI Yellow: Duyog.</b><p>To accompany; in music, to play along. It sits in the space the C and V make together, so neither letter owns it. Read as a lowercase d, it is also Duyog's first letter. Yellow is JCI's accent, so it is used once.</p></div></li>
-      <li><span class="sw" style="background:#fff"></span><div><b>One shared base.</b><p>Both letters stand on the same ground: no chapter stands alone. In one colour, the note becomes the white d.</p></div></li>
+      <li><span class="sw" style="background:#1F4789"></span><div><b>C, in JCI Navy: Central.</b><p>A full, round letter, like the whole region seated at one table.</p></div></li>
+      <li><span class="sw" style="background:#0097D7"></span><div><b>V, in JCI Blue: Visayas, and Vision.</b><p>JCI's main colour. Its arms open upward: looking ahead together.</p></div></li>
+      <li><span class="sw" style="background:#EFC40F"></span><div><b>Yellow carries each option's idea.</b><p>A note, a d, a splice, a roof or a horizon. Yellow is JCI's accent colour, so each mark uses it only once.</p></div></li>
+      <li><span class="sw" style="background:#fff"></span><div><b>A white gap every time.</b><p>JCI's colour rules keep yellow off blue, so a thin white line always separates them.</p></div></li>
     </ul>
   </div>
 </section>
 
 <form id="vote" novalidate>
 <section>
-  <h2>1. Which version should be the main logo?</h2>
-  <p class="lead">Each is the same mark, set for a different use. The rest become part of the kit either way.</p>
-  <div class="grid" role="radiogroup" aria-label="Main logo version">
-    <label class="opt"><input type="radio" name="choice" value="1"><span class="num">Option 1</span><div class="art"><img src="assets/stacked-colour.svg" alt="Stacked version" loading="lazy"></div><h3>The full mark</h3><p>Mark over the words. The official logo for certificates, posts and the stage.</p><span class="pick">Choose option 1</span></label>
-    <label class="opt"><input type="radio" name="choice" value="2"><span class="num">Option 2</span><div class="art"><img src="assets/horizontal-colour.svg" alt="Horizontal version" loading="lazy"></div><h3>The line</h3><p>Mark beside the words. Built for tarp headers, banners and letterheads.</p><span class="pick">Choose option 2</span></label>
-    <label class="opt"><input type="radio" name="choice" value="3"><span class="num">Option 3</span><div class="art"><img src="assets/yearword-colour.svg" alt="Year word version" loading="lazy"></div><h3>The year word</h3><p>CV with the year's word, DUYOG. The CV stays every year; the next leadership changes only the word.</p><span class="pick">Choose option 3</span></label>
-    <label class="opt"><input type="radio" name="choice" value="4"><span class="num">Option 4</span><div class="art"><img src="assets/seal.svg" alt="Round seal version" loading="lazy"></div><h3>The seal</h3><p>A round badge for pins, shirts, patches and profile pictures.</p><span class="pick">Choose option 4</span></label>
+  <h2>1. Which logo should Central Visayas carry in 2027?</h2>
+  <p class="lead">Each option is drawn around its own word. Pick the one you want; the remarks box is open for anything you'd change.</p>
+  <div class="grid three" role="radiogroup" aria-label="Logo options">
+    <label class="opt"><input type="radio" name="choice" value="1" data-word="DUYOG"><span class="num">Option 1</span><div class="art"><img src="assets/tight-note.svg" alt="CV with a yellow music note between the letters" loading="lazy"></div><h3>The Note</h3><p class="w">Duyog</p><p>Duyog: moving as one. A yellow music note sits where the C and V meet, so the region plays one tune and neither letter owns it.</p><span class="pick">Choose option 1</span></label>
+    <label class="opt"><input type="radio" name="choice" value="2" data-word="DUYOG"><span class="num">Option 2</span><div class="art"><img src="assets/tight-dee.svg" alt="CV with a yellow lowercase d between the letters" loading="lazy"></div><h3>The d</h3><p class="w">Duyog</p><p>Duyog, and D for Daryl, our RVP. The space between the C and V is a lowercase d, kept as a letter and filled in yellow.</p><span class="pick">Choose option 2</span></label>
+    <label class="opt"><input type="radio" name="choice" value="3" data-word="DUYOG"><span class="num">Option 3</span><div class="art"><img src="assets/seal.svg" alt="Round navy seal with the CV and note" loading="lazy"></div><h3>The Seal</h3><p class="w">Duyog</p><p>The Note inside a round badge, with the theme and the region around the rim. Made for pins, patches and profile pictures.</p><span class="pick">Choose option 3</span></label>
+    <label class="opt"><input type="radio" name="choice" value="4" data-word="SUMPAY"><span class="num">Option 4</span><div class="art"><img src="assets/tight-line.svg" alt="CV drawn as one line with a yellow splice" loading="lazy"></div><h3>One Line</h3><p class="w">Sumpay</p><p>Sumpay: connecting. The C and V are one stroke, drawn without lifting the pen. The yellow splice is where two lines are tied into one.</p><span class="pick">Choose option 4</span></label>
+    <label class="opt"><input type="radio" name="choice" value="5" data-word="TAMBAYAYONG"><span class="num">Option 5</span><div class="art"><img src="assets/tight-roof.svg" alt="CV carrying a yellow roof" loading="lazy"></div><h3>One Roof</h3><p class="w">Tambayayong</p><p>Tambayayong: lifting together. The C and V carry one yellow roof between them, as in bayanihan.</p><span class="pick">Choose option 5</span></label>
+    <label class="opt"><input type="radio" name="choice" value="6" data-word="LANTAW"><span class="num">Option 6</span><div class="art"><img src="assets/tight-horizon.svg" alt="CV with a yellow horizon line through both letters" loading="lazy"></div><h3>The Horizon</h3><p class="w">Lantaw</p><p>Lantaw: seeing further together. One yellow horizon line runs through both letters, so every chapter shares the same view.</p><span class="pick">Choose option 6</span></label>
   </div>
 </section>
 
 <section>
-  <h2>2. The word for 2027</h2>
-  <p class="lead">The CV never changes. The word decides how its C and V meet.</p>
-  <div class="grid words" role="radiogroup" aria-label="Word for 2027">
-    <label class="opt"><input type="radio" name="word" value="DUYOG"><div class="art"><img src="assets/symbol-colour.svg" alt="CV with a music note" loading="lazy"></div><h3>Duyog <span class="tag">Proposed</span></h3><p>Moving as One. The note between the letters.</p><span class="pick">Duyog</span></label>
-    <label class="opt"><input type="radio" name="word" value="SUMPAY"><div class="art"><img src="assets/word-sumpay.svg" alt="CV as one spliced line" loading="lazy"></div><h3>Sumpay</h3><p>Connecting Central Visayas. The c and v are one line, joined at a single seam.</p><span class="pick">Sumpay</span></label>
-    <label class="opt"><input type="radio" name="word" value="TAMBAYAYONG"><div class="art"><img src="assets/word-tambayayong.svg" alt="CV carrying a roof" loading="lazy"></div><h3>Tambayayong</h3><p>Lifting Together. The C and V carry one roof, as in bayanihan.</p><span class="pick">Tambayayong</span></label>
-    <label class="opt"><input type="radio" name="word" value="LANTAW"><div class="art"><img src="assets/word-lantaw.svg" alt="CV with a horizon line" loading="lazy"></div><h3>Lantaw</h3><p>Seeing Further Together. One horizon line runs through both letters.</p><span class="pick">Lantaw</span></label>
+  <h2>Whichever wins comes in every format</h2>
+  <p class="lead">Shown here with option 1. The winner gets the same set: the full mark, a banner line, and a yearly-word version for future leaders.</p>
+  <div class="formats">
+    <img src="assets/stacked-colour.svg" alt="Stacked format" loading="lazy">
+    <img src="assets/horizontal-colour.svg" alt="Horizontal format" loading="lazy">
+    <img src="assets/yearword-colour.svg" alt="Year word format" loading="lazy">
   </div>
-  <p class="help" style="margin-top:10px">Want a different word? Choose the closest one and name yours in the remarks.</p>
 </section>
 
 <section>
-  <h2>3. Your vote and remarks</h2>
+  <h2>2. Your vote and remarks</h2>
   <div class="card" id="fields" style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))">
     <div class="field"><label class="l" for="name">Your name</label><input id="name" type="text" autocomplete="name" required maxlength="80"></div>
     <div class="field"><label class="l" for="chapter">Chapter</label>
@@ -165,7 +167,7 @@ footer a{color:var(--navy)}
 <script>
 const URL_ = "https://onxdrazvjfbddhopnvet.supabase.co/rest/v1/rpc/";
 const KEY = "sb_publishable_kHlXmivbipWFHeKJpRnMnw_Gxv8q0ia";
-const NAMES = {"1":"The full mark","2":"The line","3":"The year word","4":"The seal"};
+const NAMES = {"1":"The Note","2":"The d","3":"The Seal","4":"One Line","5":"One Roof","6":"The Horizon"};
 const WORDS = {DUYOG:"Duyog",SUMPAY:"Sumpay",TAMBAYAYONG:"Tambayayong",LANTAW:"Lantaw",OTHER:"Other"};
 const $ = id => document.getElementById(id);
 const chapterSel = $("chapter"), other = $("chapterOther");
@@ -189,19 +191,17 @@ function render(d){
   const n = d.total || 0;
   $("total").textContent = n === 1 ? "1 vote so far." : n + " votes so far.";
   const row = (label, v) => { const p = n ? Math.round(100 * v / n) : 0; return `<div class="bar"><span>${esc(label)}</span><div class="track"><div class="fill" style="width:${p}%"></div></div><span>${v}</span></div>`; };
-  $("bars").innerHTML = '<b style="color:var(--navy)">Main logo</b>' + Object.keys(NAMES).map(k => row(NAMES[k], (d.choices||{})[k] || 0)).join("")
-    + '<b style="color:var(--navy);margin-top:10px">Word for 2027</b>' + Object.keys(WORDS).filter(k => k!=="OTHER").map(k => row(WORDS[k], (d.words||{})[k] || 0)).join("");
+  $("bars").innerHTML = '<b style="color:var(--navy)">Logo</b>' + Object.keys(NAMES).map(k => row(NAMES[k], (d.choices||{})[k] || 0)).join("")
+   ;
   const cs = d.comments || [];
-  $("comments").innerHTML = cs.length ? cs.map(c => `<div class="c"><div class="who">${esc(c.name)}</div><div class="meta">${esc(c.chapter)}${c.position ? " · " + esc(c.position) : ""} · voted ${esc(NAMES[c.choice]||"")}, ${esc(WORDS[c.word]||"")}</div><p>${esc(c.comment)}</p></div>`).join("") : '<p class="lead">No remarks yet.</p>';
+  $("comments").innerHTML = cs.length ? cs.map(c => `<div class="c"><div class="who">${esc(c.name)}</div><div class="meta">${esc(c.chapter)}${c.position ? " · " + esc(c.position) : ""} · voted ${esc(NAMES[c.choice]||"")}</div><p>${esc(c.comment)}</p></div>`).join("") : '<p class="lead">No remarks yet.</p>';
 }
 
 $("vote").addEventListener("submit", async e => {
   e.preventDefault();
-  const choice = (document.querySelector('input[name=choice]:checked')||{}).value;
-  const word = (document.querySelector('input[name=word]:checked')||{}).value;
+  const picked = document.querySelector('input[name=choice]:checked'); const choice = picked && picked.value; const word = picked && picked.dataset.word;
   const chapter = chapterSel.value === "__other" ? other.value.trim() : chapterSel.value;
-  if (!choice) return say("Please pick a main logo version in question 1.");
-  if (!word) return say("Please pick the word in question 2.");
+  if (!choice) return say("Please pick a logo in question 1.");
   if ($("name").value.trim().length < 2) return say("Please enter your name.");
   if (!chapter) return say("Please choose your chapter.");
   if (!$("code").value.trim()) return say("Please enter the access code.");
