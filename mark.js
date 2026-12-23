@@ -1,4 +1,4 @@
-/* The four marks and how each one moves. Shared by the page and the logo films.
+/* The five marks and how each one moves. Shared by the page and the logo films.
    The payoff is always the same: the ripple starts at the heart of the mark and travels outward, ring by ring. */
 const KEYS = Object.keys(B), YEL = "#EFC40F";
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -22,15 +22,25 @@ function perform(root, k){
     d.animate([{opacity:0},{opacity:1, offset:.12},{opacity:1, offset:.72},{opacity:0}], {duration:1900, delay:0, fill:"both"}); d.style.transformBox = "fill-box"; d.style.transformOrigin = "50% 100%"; d.animate([{transform:"scale(.7)"},{transform:"none"}], {duration:420, easing:BACK});
     go(C, "translateX(-45%)", 620, 300); go(R, "translateY(75%)", 620, 620); hit = 1250; }
   if (k === "beam"){ go(C, "translateX(-40%)", 520, 0); L.style.transformOrigin = "90% 100%"; R.style.transformOrigin = "10% 100%"; go(L, "rotate(16deg)", 620, 160); go(R, "rotate(-16deg)", 620, 160); n.style.transformOrigin = "50% 100%"; go(n, "scale(.15,0)", 620, 620); hit = 1050; }
+  if (k === "fifteen"){   /* the chapters come in one by one from all sides, then the shared panel lands on top */
+    root.querySelectorAll(".p").forEach((e, i, all) => {
+      e.style.transformBox = "fill-box"; e.style.transformOrigin = "50% 50%"; const last = i === all.length - 1, a = i * 2.4;
+      go(e, last ? "translateY(-190px)" : `translate(${Math.round(Math.cos(a) * 230)}px,${Math.round(Math.sin(a) * 190)}px) rotate(${i % 2 ? 24 : -24}deg)`, last ? 520 : 560, last ? 1050 : i * 62, last ? "cubic-bezier(.5,0,.75,.6)" : OUT);
+    }); hit = 1540; }
   ripple(root, hit);
   const w = q(".w"), j = q("image"); [j, w].forEach((e, i) => e && e.animate([{opacity:0},{opacity:1}], {duration:520, delay:hit + 160 + i * 140, fill:"backwards", easing:"ease-out"}));
 }
 /* One element lit, the rest quiet. Used to explain the logo part by part. */
 function lit(k, id){
-  const m = B[k], on = id === "ripple" || id === "rise" || id === "gap" || id === "d" ? "" : id, PALE = "#C6D3E4";
+  const m = B[k], on = id === "ripple" || id === "rise" || id === "gap" || id === "d" || id === "you" ? "" : id, PALE = "#C6D3E4";
   const grads = (m.lock.match(/<defs>.*?<\/defs>/) || [""])[0].replace(/id="/g, 'id="z'), fill = q => (m.lock.match(new RegExp(`class="p p${q}" fill="([^"]+)"`)) || [])[1]?.replace("url(#", "url(#z");
   const body = Object.entries(m.parts).map(([q, d]) => `<path fill-rule="evenodd" fill="${on.includes(q) ? fill(q) : PALE}" d="${d}"/>`).join("");
   const rings = m.rings.map((d, i) => `<path class="r" style="--i:${i}" d="${d}"/>`).join("");
   const [x1, y1] = m.top[0], [x2, y2] = m.top[1];
   return `<svg viewBox="${pad(m, 34)}" aria-hidden="true">${grads}${id === "gap" ? `<path fill="${YEL}" d="${m.hull}"/>` : ""}${id === "d" ? `<path fill="${YEL}" d="${m.dspace}"/>` : ""}${body}${id === "ripple" ? `<g fill="#1F4789" fill-opacity=".75">${rings}</g>` : on ? `<g fill="#fff" fill-opacity=".14">${rings}</g>` : ""}${id === "rise" ? `<path d="M${x1} ${y1 - 22}L${x2} ${y2 - 22}" stroke="${YEL}" stroke-width="16" stroke-linecap="round"/>` : ""}</svg>`;
+}
+/* The Fifteen only: the whole logo, with one chapter's panel lit. Every panel can be pressed. */
+function litOne(k, i){
+  const m = B[k], c = Object.entries(m.parts), grads = m.lock.match(/<defs>.*?<\/defs>/)[0].replace(/id="/g, 'id="z'), fill = q => m.lock.match(new RegExp(`class="p p${q}" fill="([^"]+)"`))[1].replace("url(#", "url(#z");
+  return `<svg viewBox="${pad(m, 34)}" aria-hidden="true">${grads}${c.map(([q, d], n) => `<path fill-rule="evenodd" fill="${n === i ? YEL : n === c.length - 1 ? "#57BCBC" : fill(q)}" d="${d}"${n < c.length - 1 ? ` data-i="${n}"` : ""}/>`).join("")}<g fill="#fff" fill-opacity=".14" style="pointer-events:none">${m.rings.map(d => `<path d="${d}"/>`).join("")}</g></svg>`;
 }

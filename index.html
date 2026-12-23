@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Choose our 2027 logo | JCI Central Visayas</title>
-<meta name="description" content="Four logos for JCI Central Visayas 2027, each with its own brand kit. See them in use, then vote.">
-<meta property="og:title" content="Choose our 2027 logo"><meta property="og:description" content="Four finished brands for JCI Central Visayas. See them in use, then vote.">
+<meta name="description" content="Five logos for JCI Central Visayas 2027, each with its own brand kit. See them in use, then vote.">
+<meta property="og:title" content="Choose our 2027 logo"><meta property="og:description" content="Five finished brands for JCI Central Visayas. See them in use, then vote.">
 <meta property="og:image" content="https://pinamatts.github.io/cv-2027-vote/assets/share.jpg"><meta property="og:url" content="https://pinamatts.github.io/cv-2027-vote/"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b1a33">
 <link rel="icon" href="b/note/symbol-small.svg">
@@ -30,7 +30,7 @@
   </header>
   <div class="intro">
     <h1>Choose our 2027&nbsp;logo</h1>
-    <p>Four logos for JCI Central Visayas, each with a full brand kit. Pick one to put it on the stage.</p>
+    <p>Five logos for JCI Central Visayas, each with a full brand kit. Pick one to put it on the stage.</p>
     <div class="acts">
       <a class="btn yellow" href="#vote">Vote for <span data-t="name">The Note</span></a>
       <button class="btn ghost" id="play" type="button">Play sound</button>
@@ -57,9 +57,11 @@
     <h2>What <span data-t="name">The Note</span> means</h2>
     <p class="word"><b data-t="Word"></b> <span data-t="gloss"></span></p>
     <div class="explain">
-      <div class="lit" id="lit"></div>
+      <div class="lit"><div id="lit"></div>
+        <div class="who" id="who" hidden><label for="whose">Whose panel is lit?</label><select id="whose"></select></div></div>
       <div class="els" id="els" role="group" aria-label="Parts of the logo. Press one to light it up."></div>
     </div>
+    <figure class="build" id="build" hidden><img src="img/build-fifteen.webp" width="2000" height="1125" loading="lazy" alt="Large logo panels standing on a convention stage, with the yellow panel being lowered into place"><figcaption>An idea for the regional convention: each chapter carries its own panel on stage, and together they build the logo. The yellow one goes in last.</figcaption></figure>
     <div class="honest"><p><b>Strongest at</b> <span data-t="good"></span></p><p><b>Weigh this</b> <span data-t="watch"></span></p></div>
   </section>
 
@@ -91,7 +93,7 @@
   </section>
 
   <section id="compare" class="wrap">
-    <h2>Compare all four</h2>
+    <h2>Compare all five</h2>
     <p class="lead">Same size, same test. Press any logo to put it on the stage.</p>
     <div class="seg" role="group" aria-label="Test">
       <button type="button" data-test="colour" aria-pressed="true">Full colour</button><button type="button" data-test="navy" aria-pressed="false">On navy</button><button type="button" data-test="mono" aria-pressed="false">One colour</button><button type="button" data-test="tiny" aria-pressed="false">Tiny</button><button type="button" data-test="far" aria-pressed="false">From far away</button>
@@ -117,7 +119,10 @@
         <div class="f half"><label for="position">Position <span>(optional)</span></label><input id="position" name="position" maxlength="80" autocomplete="organization-title"></div>
         <div class="f half"><label for="code">Access code</label><input id="code" name="code" required autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="h-code"><p class="err" id="e-code">Please enter the access code.</p></div>
         <p class="hint" id="h-code">The region shares the code with members, so only members can vote.</p>
-        <div class="f"><label for="comment">Remarks <span>(optional, other voters can read this)</span></label><textarea id="comment" maxlength="2000" rows="4"></textarea></div>
+        <div class="f sug"><label for="comment">Any suggestion before you send your vote?</label>
+          <p id="h-comment">Optional. Tell us what you like, what you would change, or a new idea. Everyone with the access code can read it, with your name.</p>
+          <div class="starts" role="group" aria-label="Start your suggestion with"><button type="button" data-s="I like ">I like</button><button type="button" data-s="I would change ">I would change</button><button type="button" data-s="My idea: ">My idea</button></div>
+          <textarea id="comment" maxlength="2000" rows="5" aria-describedby="h-comment"></textarea></div>
         <p id="msg" role="status" aria-live="polite"></p>
         <div class="acts"><button class="btn yellow" id="submit" type="submit">Submit my vote</button><button class="btn line" id="peek" type="button">See results</button></div>
       </form>
@@ -127,7 +132,7 @@
   <section id="results" class="wrap" hidden tabindex="-1">
     <h2 id="total"></h2>
     <div class="res" id="bars"></div>
-    <h3 class="rh">Remarks</h3>
+    <h3 class="rh">Suggestions and comments</h3>
     <div id="comments"></div>
   </section>
 </main>

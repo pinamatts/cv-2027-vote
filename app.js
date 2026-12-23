@@ -33,19 +33,34 @@ function photos(){
   $$("[data-r]").forEach(i => { i.src = `img/${i.dataset.r}-${k}.webp`; i.alt = ALT[i.dataset.r](B[k].name); });
   Promise.allSettled($$("[data-r]").filter(i => i.getBoundingClientRect().top < innerHeight * 2).map(i => i.decode())).then(() => k === cur && g.classList.remove("swap"));
 }
+const CH = () => B[cur].chapters || [];
+let tour = 0;
+function own(i){ $("#lit").innerHTML = litOne(cur, i); $("#whose").value = CH()[i]; }
 function light(id, quiet){
+  clearInterval(tour); $("#who").hidden = id !== "you";
+  if (id === "you"){   /* the light visits every chapter once, then rests on yours */
+    $$("#els button").forEach(b => b.setAttribute("aria-pressed", b.dataset.e === id));
+    if (!$("#whose").options.length) CH().forEach(c => $("#whose").add(new Option(c, c)));
+    const home = Math.max(0, CH().indexOf(id_("my").value)); if (calm) return own(home);
+    let n = 0; own(0); tour = setInterval(() => { n++; if (n < CH().length) own(n); else { clearInterval(tour); own(home); } }, 230); return;
+  }
   $("#lit").innerHTML = lit(cur, id); $$("#els button").forEach(b => b.setAttribute("aria-pressed", b.dataset.e === id));
   if (calm || quiet) return;
   if (id === "ripple") $$("#lit .r").forEach(r => r.animate([{opacity:0},{opacity:1}], {duration:420, delay:+r.style.getPropertyValue("--i") * 55, fill:"backwards"}));
   else $("#lit svg").animate([{opacity:.35},{opacity:1}], {duration:260, easing:"ease-out"});
 }
+const id_ = s => document.getElementById(s);
+$("#lit").addEventListener("click", e => { const p = e.target.closest("[data-i]"); if (p){ clearInterval(tour); own(+p.dataset.i); setMy(CH()[+p.dataset.i]); } });
+$("#whose").addEventListener("change", e => { clearInterval(tour); own(CH().indexOf(e.target.value)); setMy(e.target.value); });
 $("#els").addEventListener("click", e => { const b = e.target.closest("button"); b && light(b.dataset.e); });
+/* The Fifteen shows the voter's own chapter lit on the ballot. */
+function yours(){ const c = id_("chapter").value, own = cur === "fifteen" && c.startsWith("JCI "); $("#yours").innerHTML = own ? pic(cur, `chapters/${c.replace(/ /g, "-")}-colour`) : pic(cur, "main-colour"); }
 async function dress(k, first){
   cur = k; const m = B[k]; document.body.dataset.k = k;
   $$("[data-t]").forEach(e => { e.textContent = m[e.dataset.t] ?? ""; });
   $$("[data-f]").forEach(i => { i.src = `b/${k}/${i.dataset.f}.svg`; });
   $("#els").innerHTML = m.e.map(([id, h, t], i) => `<button type="button" data-e="${id}" aria-pressed="${!i}"><b>${h}</b><span>${t}</span></button>`).join(""); light(m.e[0][0], true);
-  $("#yours").innerHTML = pic(k, "main-colour"); setMy(); $("#dl").href = `b/${k}/${m.zip}`;
+  yours(); setMy(); $("#build").hidden = k !== "fifteen"; $("#dl").href = `b/${k}/${m.zip}`;
   $$("#cmp button").forEach(b => b.setAttribute("aria-current", b.dataset.k === k));
   const r = $(`#tiles input[value="${m.n}"]`); r.checked = true;
   stage(first); photos();
@@ -82,10 +97,16 @@ function results(d){
   id("total").textContent = n === 1 ? "1 vote so far" : `${n} votes so far`;
   id("bars").innerHTML = KEYS.map(k => { const v = +(ch[B[k].n] || 0); return `<div${v && v === top ? ' class="top"' : ""}><b>${B[k].name}</b><i style="--p:${top ? v / top : 0}">${v}</i></div>`; }).join("");
   const nm = Object.fromEntries(KEYS.map(k => [B[k].n, B[k].name])), cs = d.comments || [];
-  id("comments").innerHTML = cs.length ? cs.map(c => `<div class="c"><b>${esc(c.name)}</b> <span>${esc(c.chapter)}${c.position ? ", " + esc(c.position) : ""}. Voted for ${esc(nm[c.choice] || "")}.</span><p>${esc(c.comment)}</p></div>`).join("") : "<p>No remarks yet.</p>";
+  id("comments").innerHTML = cs.length ? cs.map(c => `<div class="c"><b>${esc(c.name)}</b> <span>${esc(c.chapter)}${c.position ? ", " + esc(c.position) : ""}. Voted for ${esc(nm[c.choice] || "")}.</span><p>${esc(c.comment)}</p></div>`).join("") : "<p>No suggestions yet.</p>";
   R.scrollIntoView({behavior: calm ? "auto" : "smooth"}); R.focus({preventScroll:true});
 }
 /* An error shows only after the person has left a field or pressed Submit, and clears as soon as it is right. */
+/* Starters: put the first words in the box and leave the cursor after them. */
+$$(".starts button").forEach(b => b.addEventListener("click", () => {
+  const t = id("comment"), v = t.value.trimEnd(), n = (v ? v + "\n" : "") + b.dataset.s;
+  if (n.length <= 2000) t.value = n;
+  t.focus(); t.setSelectionRange(t.value.length, t.value.length);
+}));
 const need = ["name","chapter","code"].map(id);
 const mark = f => { const ok = f.validity.valid && f.value.trim() !== "", hint = f.id === "code" ? "h-code" : ""; f.toggleAttribute("aria-invalid", !ok); if (!ok) f.setAttribute("aria-invalid", "true"); const d = [hint, ok ? "" : "e-" + f.id].filter(Boolean).join(" "); d ? f.setAttribute("aria-describedby", d) : f.removeAttribute("aria-describedby"); return ok; };
 need.forEach(f => { f.addEventListener("change", () => mark(f)); f.addEventListener("input", () => f.hasAttribute("aria-invalid") && mark(f)); });
@@ -106,8 +127,8 @@ id("peek").addEventListener("click", async () => {
 /* a version for every chapter */
 const my = id("my"); [...chapter.options].filter(o => o.value.startsWith("JCI ")).forEach(o => my.add(new Option(o.text, o.text)));
 function setMy(v = my.value){ if (!v) return; my.value = v; const i = id("myLogo"); i.src = `b/${cur}/chapters/${v.replace(/ /g, "-")}-colour.svg`; i.alt = `${B[cur].name} with the name ${v}`; }
-my.addEventListener("change", () => { setMy(my.value); if (!chapter.value){ chapter.value = my.value; showOther(); } });
-chapter.addEventListener("change", () => chapter.value.startsWith("JCI ") && setMy(chapter.value));
+my.addEventListener("change", () => { setMy(my.value); if (!chapter.value){ chapter.value = my.value; showOther(); } yours(); });
+chapter.addEventListener("change", () => { if (chapter.value.startsWith("JCI ")) setMy(chapter.value); yours(); });
 setMy(chapter.value.startsWith("JCI ") ? chapter.value : "JCI Cebu");
 const want = new URLSearchParams(location.search).get("logo");
 dress(KEYS[+want - 1] || KEYS[0], true);
