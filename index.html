@@ -2,222 +2,144 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Central Visayas 2027 · Regional theme logo vote</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="description" content="Choose the Collective Vision logo for JCI Central Visayas 2027.">
-<link rel="icon" href="assets/symbol-colour.svg">
-<style>
-@font-face{font-family:PJS;src:url(assets/PlusJakartaSans.ttf) format("truetype");font-weight:200 800;font-display:swap}
-:root{--navy:#1F4789;--blue:#0097D7;--black:#130F2D;--teal:#57BCBC;--yellow:#EFC40F;--bg:#F1F4F9;--line:#DCE2EC;--muted:#5B6274}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:PJS,system-ui,sans-serif;color:var(--black);background:var(--bg);line-height:1.5}
-img,svg{display:block;max-width:100%}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header{background:var(--navy);color:#fff}
-header .wrap{padding-top:22px;padding-bottom:34px}
-.jci{height:40px;width:auto}
-header h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:26px 0 8px;font-weight:800;letter-spacing:-.01em}
-header p{margin:0;color:#D6E2F3;max-width:60ch}
-section{padding:36px 0 8px}
-h2{font-size:24px;margin:0 0 6px;font-weight:800;color:var(--navy)}
-.lead{color:var(--muted);margin:0 0 20px;max-width:68ch}
-.idea{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;align-items:center}
-.idea .art{background:#fff;display:flex;justify-content:center}
-.key{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.key li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start}
-.sw{width:28px;height:28px;border-radius:50%;border:1px solid var(--line)}
-.key b{color:var(--navy)}
-.key p{margin:2px 0 0;font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.opt{position:relative;background:#fff;border:2px solid var(--line);border-radius:16px;padding:20px;cursor:pointer;display:flex;flex-direction:column;gap:12px;transition:border-color .15s, box-shadow .15s}
-.opt:hover{border-color:#B9C6DC}
-.opt input{position:absolute;opacity:0;pointer-events:none}
-.opt .art{height:190px;display:flex;align-items:center;justify-content:center;background:#fff}
-.opt .art img{max-height:100%;max-width:100%;width:auto}
-.opt .num{font-weight:800;color:var(--blue);font-size:15px}
-.opt h3{margin:0;font-size:19px}
-.opt p{margin:0;color:var(--muted);font-size:14.5px}
-.opt:has(input:checked){border-color:var(--navy);box-shadow:0 0 0 3px rgba(31,71,137,.18)}
-.opt:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
-.pick{margin-top:auto;font-weight:700;font-size:14px;color:var(--navy);display:flex;gap:8px;align-items:center}
-.pick::before{content:"";width:18px;height:18px;border-radius:50%;border:2px solid var(--navy);box-sizing:border-box}
-.opt:has(input:checked) .pick::before{background:var(--navy);box-shadow:inset 0 0 0 3px #fff}
-.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--navy);background:#FDF3C4;border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:middle}
-.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.opt p.w{color:var(--navy);font-weight:700;margin-top:-6px}
-.formats{display:grid;grid-template-columns:1fr 1.4fr 1.4fr;gap:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;align-items:center}
-.formats img{width:100%;max-height:150px;object-fit:contain}
-form.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.field{display:flex;flex-direction:column;gap:6px}
-.field.full{grid-column:1/-1}
-label.l{font-weight:700;font-size:14.5px}
-.help{font-size:13px;color:var(--muted)}
-input[type=text],input[type=password],select,textarea{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid #B9C3D3;border-radius:10px;background:#fff;color:var(--black);width:100%}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(31,71,137,.15)}
-textarea{min-height:110px;resize:vertical}
-.actions{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-button{font:inherit;font-weight:700;font-size:16px;border-radius:10px;padding:13px 22px;border:0;cursor:pointer}
-.primary{background:var(--navy);color:#fff}
-.primary:hover{background:#183a71}
-.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
-button:disabled{opacity:.6;cursor:wait}
-.msg{grid-column:1/-1;font-weight:600;font-size:14.5px;margin:0}
-.msg.err{color:#B3261E}.msg.ok{color:#1B6B3A}
-#results{display:none}
-.bars{display:grid;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
-.bar{display:grid;grid-template-columns:170px 1fr 44px;gap:12px;align-items:center;font-size:14.5px}
-.track{height:12px;border-radius:999px;background:#E7ECF4;overflow:hidden}
-.fill{height:100%;background:var(--blue);border-radius:999px}
-.comments{display:grid;gap:12px;margin-top:16px}
-.c{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.c .who{font-weight:700;font-size:14.5px}.c .meta{font-size:12.5px;color:var(--muted)}
-.c p{margin:8px 0 0;white-space:pre-wrap}
-footer{padding:40px 0 50px;color:var(--muted);font-size:13.5px}
-footer a{color:var(--navy)}
-@media (max-width:820px){.idea{grid-template-columns:1fr}.three{grid-template-columns:repeat(2,minmax(0,1fr))}.formats{grid-template-columns:1fr}}
-@media (max-width:620px){.grid,.three{grid-template-columns:1fr}form.card{grid-template-columns:1fr}.bar{grid-template-columns:110px 1fr 36px}.opt .art{height:160px}}
-</style>
+<title>Choose our 2027 logo | JCI Central Visayas</title>
+<meta name="description" content="Four logos for JCI Central Visayas 2027, each with its own brand kit. See them in use, then vote.">
+<meta property="og:title" content="Choose our 2027 logo"><meta property="og:description" content="Four finished brands for JCI Central Visayas. See them in use, then vote.">
+<meta property="og:image" content="https://pinamatts.github.io/cv-2027-vote/assets/share.jpg"><meta property="og:url" content="https://pinamatts.github.io/cv-2027-vote/"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1a33">
+<link rel="icon" href="b/note/symbol-small.svg">
+<link rel="preload" href="assets/PlusJakartaSans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
 </head>
-<body>
-<header><div class="wrap">
-  <img class="jci" src="assets/jci-philippines-white.png" alt="JCI Philippines">
-  <h1>Collective Vision<br>Central Visayas 2027</h1>
-  <p>Six options for the regional theme logo, for your review and vote. Pick one and leave your remarks. You can change your vote at any time before voting closes.</p>
-</div></header>
+<body data-k="note">
+<a class="skip" href="#vote">Skip to the vote</a>
 
-<main class="wrap">
-<section>
-  <h2>What every option shares</h2>
-  <p class="lead">Six ways to draw one regional mark. Each one is CV: Central Visayas, which also reads as Collective Vision, the 2027 theme.</p>
-  <div class="idea">
-    <div class="art"><img src="assets/art-dee.svg" alt="The CV mark with a yellow d" width="420" height="420"></div>
-    <ul class="key">
-      <li><span class="sw" style="background:#1F4789"></span><div><b>C, in JCI Navy: Central.</b><p>A full, round letter, like the whole region seated at one table.</p></div></li>
-      <li><span class="sw" style="background:#0097D7"></span><div><b>V, in JCI Blue: Visayas, and Vision.</b><p>JCI's main colour. Its arms open upward: looking ahead together.</p></div></li>
-      <li><span class="sw" style="background:#EFC40F"></span><div><b>Yellow carries each option's idea.</b><p>A note, a d, a splice, a roof or a horizon. Yellow is JCI's accent colour, so each mark uses it only once.</p></div></li>
-      <li><span class="sw" style="background:#fff"></span><div><b>One shared base.</b><p>Both letters stand on the same ground: no chapter stands alone.</p></div></li>
-    </ul>
-  </div>
-</section>
-
-<form id="vote" novalidate>
-<section>
-  <h2>1. Which logo should Central Visayas carry in 2027?</h2>
-  <p class="lead">Each option is drawn around its own word. Pick the one you want; the remarks box is open for anything you'd change.</p>
-  <div class="grid three" role="radiogroup" aria-label="Logo options">
-    <label class="opt"><input type="radio" name="choice" value="1" data-word="DUYOG"><span class="num">Option 1</span><div class="art"><img src="assets/tight-note.svg" alt="CV with a yellow music note between the letters" loading="lazy"></div><h3>The Note</h3><p class="w">Duyog</p><p>Duyog: moving as one. A yellow music note sits where the C and V meet, so the region plays one tune and neither letter owns it.</p><span class="pick">Choose option 1</span></label>
-    <label class="opt"><input type="radio" name="choice" value="2" data-word="DUYOG"><span class="num">Option 2</span><div class="art"><img src="assets/tight-dee.svg" alt="CV with a yellow lowercase d between the letters" loading="lazy"></div><h3>The d</h3><p class="w">Duyog</p><p>Duyog, and D for Daryl, our RVP. The space between the C and V is a lowercase d, kept as a letter and filled in yellow.</p><span class="pick">Choose option 2</span></label>
-    <label class="opt"><input type="radio" name="choice" value="3" data-word="DUYOG"><span class="num">Option 3</span><div class="art"><img src="assets/seal.svg" alt="Round navy seal with the CV and note" loading="lazy"></div><h3>The Seal</h3><p class="w">Duyog</p><p>The Note inside a round badge, with the theme and the region around the rim. Made for pins, patches and profile pictures.</p><span class="pick">Choose option 3</span></label>
-    <label class="opt"><input type="radio" name="choice" value="4" data-word="SUMPAY"><span class="num">Option 4</span><div class="art"><img src="assets/tight-line.svg" alt="CV drawn as one line with a yellow splice" loading="lazy"></div><h3>One Line</h3><p class="w">Sumpay</p><p>Sumpay: connecting. The C and V are one stroke, drawn without lifting the pen. The yellow splice is where two lines are tied into one.</p><span class="pick">Choose option 4</span></label>
-    <label class="opt"><input type="radio" name="choice" value="5" data-word="TAMBAYAYONG"><span class="num">Option 5</span><div class="art"><img src="assets/tight-roof.svg" alt="CV carrying a yellow roof" loading="lazy"></div><h3>One Roof</h3><p class="w">Tambayayong</p><p>Tambayayong: lifting together. The C and V carry one yellow roof between them, as in bayanihan.</p><span class="pick">Choose option 5</span></label>
-    <label class="opt"><input type="radio" name="choice" value="6" data-word="LANTAW"><span class="num">Option 6</span><div class="art"><img src="assets/tight-horizon.svg" alt="CV with a yellow horizon line through both letters" loading="lazy"></div><h3>The Horizon</h3><p class="w">Lantaw</p><p>Lantaw: seeing further together. One yellow horizon line runs through both letters, so every chapter shares the same view.</p><span class="pick">Choose option 6</span></label>
-  </div>
-</section>
-
-<section>
-  <h2>Whichever wins comes in every format</h2>
-  <p class="lead">Shown here with option 1. The winner gets the same set: the full mark, a banner line, and a yearly-word version for future leaders.</p>
-  <div class="formats">
-    <img src="assets/stacked-colour.svg" alt="Stacked format" loading="lazy">
-    <img src="assets/horizontal-colour.svg" alt="Horizontal format" loading="lazy">
-    <img src="assets/yearword-colour.svg" alt="Year word format" loading="lazy">
-  </div>
-</section>
-
-<section>
-  <h2>2. Your vote and remarks</h2>
-  <div class="card" id="fields" style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))">
-    <div class="field"><label class="l" for="name">Your name</label><input id="name" type="text" autocomplete="name" required maxlength="80"></div>
-    <div class="field"><label class="l" for="chapter">Chapter</label>
-      <select id="chapter" required>
-        <option value="">Choose your chapter</option>
-        <option>JCI Cebu</option><option>JCI Cebu Tycoons</option><option>JCI Zugbuana</option><option>JCI Cebu Sinulog</option>
-        <option>JCI Cebu Lakan Bahaghari</option><option>JCI Metro Cebu Uptown</option><option>JCI Cebu Coastal Linx</option>
-        <option>JCI Womandaue</option><option>JCI Mandaue</option><option>JCI Cebu Hara</option>
-        <option>JCI Chocolate Hills</option><option>JCI Bohol Sandugo</option><option>JCI Boholana Kisses</option><option>JCI Bohol Limestone</option>
-        <option>JCI Negros Oriental Pintados</option><option>Regional officer</option><option value="__other">Other (type it below)</option>
-      </select>
-      <input id="chapterOther" type="text" placeholder="Your chapter" maxlength="80" style="display:none" aria-label="Your chapter">
+<section class="hero" aria-label="The logo on stage">
+  <div class="hall" id="hall">
+    <picture><source media="(max-width:820px)" srcset="img/stage-tall.webp"><img src="img/stage-wide.webp" alt="A regional convention hall with a wide LED screen above the stage" fetchpriority="high" width="2200" height="1238"></picture>
+    <div class="led" id="led" role="img" aria-label="The Note on the stage screen">
+      <div class="ledpat" id="ledpat"></div>
+      <div class="ledwhite" id="ledwhite"><div id="actor"></div></div>
     </div>
-    <div class="field"><label class="l" for="position">Position <span class="help">(optional)</span></label><input id="position" type="text" maxlength="80" placeholder="e.g. Local President"></div>
-    <div class="field"><label class="l" for="code">Access code</label><input id="code" type="password" autocomplete="off" required><span class="help">Shared with you by the region. It keeps the vote to members.</span></div>
-    <div class="field full"><label class="l" for="comment">Remarks <span class="help">(optional, visible to other voters)</span></label><textarea id="comment" maxlength="2000" placeholder="What would you change, keep or add?"></textarea></div>
-    <div class="actions"><button class="primary" type="submit" id="submit">Submit my vote</button><button class="ghost" type="button" id="peek">See results</button></div>
-    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  </div>
+  <header>
+    <img src="assets/jcip-white.png" alt="JCI Philippines" width="83" height="40">
+    <nav aria-label="Sections"><a href="#use">In use</a><a href="#meaning">Meaning</a><a href="#kit">Brand kit</a><a href="#compare">Compare</a></nav>
+  </header>
+  <div class="intro">
+    <h1>Choose our 2027&nbsp;logo</h1>
+    <p>Four logos for JCI Central Visayas, each with a full brand kit. Pick one to put it on the stage.</p>
+    <div class="acts">
+      <a class="btn yellow" href="#vote">Vote for <span data-t="name">The Note</span></a>
+      <button class="btn ghost" id="play" type="button">Play sound</button>
+    </div>
   </div>
 </section>
-</form>
 
-<section id="results">
-  <h2>Results so far</h2>
-  <p class="lead" id="total"></p>
-  <div class="bars" id="bars"></div>
-  <h2 style="margin-top:26px">Remarks</h2>
-  <div class="comments" id="comments"></div>
-</section>
+<main>
+  <section id="use" class="wrap">
+    <h2>See <span data-t="name">The Note</span> in use</h2>
+    <p class="lead" data-t="line"></p>
+    <div class="gal" id="gal">
+      <figure class="g-poster"><img data-r="poster" width="1800" height="1125" loading="lazy" alt=""></figure>
+      <figure class="g-id"><img data-r="id" width="1000" height="1250" loading="lazy" alt=""></figure>
+      <figure class="g-tote"><img data-r="tote" width="1500" height="1200" loading="lazy" alt=""></figure>
+      <figure class="g-tee"><img data-r="tee" width="1200" height="1200" loading="lazy" alt=""></figure>
+      <figure class="g-award"><img data-r="award" width="1000" height="1250" loading="lazy" alt=""></figure>
+      <figure class="g-flag"><img data-r="flag" width="1600" height="1000" loading="lazy" alt=""></figure>
+      <figure class="g-pin"><img data-r="pin" width="1400" height="1050" loading="lazy" alt=""></figure>
+    </div>
+  </section>
+
+  <section id="meaning" class="wrap">
+    <h2>What <span data-t="name">The Note</span> means</h2>
+    <p class="word"><b data-t="Word"></b> <span data-t="gloss"></span></p>
+    <div class="explain">
+      <div class="lit" id="lit"></div>
+      <div class="els" id="els" role="group" aria-label="Parts of the logo. Press one to light it up."></div>
+    </div>
+    <div class="honest"><p><b>Strongest at</b> <span data-t="good"></span></p><p><b>Weigh this</b> <span data-t="watch"></span></p></div>
+  </section>
+
+  <section class="band" aria-label="Pattern"><div id="pattern" class="pattern"></div><p class="wrap">The pattern for banners, bags and slides. <span data-t="pat"></span></p></section>
+
+  <section id="kit" class="wrap">
+    <h2>The brand kit</h2>
+    <p class="lead">Each logo already has its full kit: logo files, a version for every chapter, a pattern, a brand guide and a short logo film.</p>
+    <div class="kit">
+      <div class="k1"><img data-f="main-colour" alt="Main logo with name and JCI Philippines logo"></div>
+      <div class="k2"><img data-f="main-dark" alt="Main logo for dark backgrounds"></div>
+      <div class="k3"><img data-f="yearword-colour" alt="Version with the word for the year"></div>
+      <div class="k4"><img data-f="seal" alt="Round seal"></div>
+      <div class="k5"><img data-f="plain-white" alt="One-colour white logo on blue"></div>
+      <div class="k8"><img data-f="profile" alt="Profile picture for Facebook and Instagram"></div>
+      <div class="k7"><img id="myLogo" alt="">
+        <div class="pick"><label for="my">See it with your chapter</label><select id="my"></select></div></div>
+      <div class="k6"><span class="aa">Aa</span><p><b>Plus Jakarta Sans</b><br>JCI's own typeface, for every headline and caption.</p></div>
+    </div>
+    <div class="cols" role="group" aria-label="Colours. Press one to copy its code.">
+      <button type="button" style="--c:#0097D7;--t:#130F2D;flex:35" data-hex="#0097D7"><b>JCI Blue</b><span>#0097D7</span></button>
+      <button type="button" style="--c:#fff;--t:#130F2D;flex:20" data-hex="#FFFFFF"><b>White</b><span>#FFFFFF</span></button>
+      <button type="button" style="--c:#130F2D;--t:#fff;flex:20" data-hex="#130F2D"><b>Black</b><span>#130F2D</span></button>
+      <button type="button" style="--c:#1F4789;--t:#fff;flex:12" data-hex="#1F4789"><b>Navy</b><span>#1F4789</span></button>
+      <button type="button" style="--c:#57BCBC;--t:#130F2D;flex:12" data-hex="#57BCBC"><b>Teal</b><span>#57BCBC</span></button>
+      <button type="button" style="--c:#EFC40F;--t:#130F2D;flex:10" data-hex="#EFC40F"><b>Yellow</b><span>#EFC40F</span></button>
+    </div>
+    <p class="after"><a class="btn navy" id="dl" href="#" download>Download <span data-t="name">The Note</span> kit</a> <a class="text" href="Collective-Vision-CV-2027-Proposal.pdf">Read the full proposal (PDF)</a></p>
+  </section>
+
+  <section id="compare" class="wrap">
+    <h2>Compare all four</h2>
+    <p class="lead">Same size, same test. Press any logo to put it on the stage.</p>
+    <div class="seg" role="group" aria-label="Test">
+      <button type="button" data-test="colour" aria-pressed="true">Full colour</button><button type="button" data-test="navy" aria-pressed="false">On navy</button><button type="button" data-test="mono" aria-pressed="false">One colour</button><button type="button" data-test="tiny" aria-pressed="false">Tiny</button><button type="button" data-test="far" aria-pressed="false">From far away</button>
+    </div>
+    <div class="cmp" id="cmp" data-test="colour"></div>
+  </section>
+
+  <section id="vote">
+    <div class="wrap ballot">
+      <div class="yours">
+        <h2>You are voting for <span data-t="name">The Note</span></h2>
+        <div class="big" id="yours"></div>
+        <p>Changed your mind? Pick another logo from the bar below. You can also vote again later with the same name and chapter, and the new vote replaces the old one.</p>
+      </div>
+      <form id="form" novalidate>
+        <div class="f"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required minlength="2" maxlength="80"><p class="err" id="e-name">Please enter your name.</p></div>
+        <div class="f"><label for="chapter">Chapter</label>
+          <select id="chapter" name="chapter" required>
+            <option value="">Choose your chapter</option>
+            <option>JCI Cebu</option><option>JCI Cebu Tycoons</option><option>JCI Zugbuana</option><option>JCI Cebu Sinulog</option><option>JCI Cebu Lakan Bahaghari</option><option>JCI Metro Cebu Uptown</option><option>JCI Cebu Coastal Linx</option><option>JCI Womandaue</option><option>JCI Mandaue</option><option>JCI Cebu Hara</option><option>JCI Chocolate Hills</option><option>JCI Bohol Sandugo</option><option>JCI Boholana Kisses</option><option>JCI Bohol Limestone</option><option>JCI Negros Oriental Pintados</option><option>Regional officer</option><option value="__other">Other (type it below)</option>
+          </select><p class="err" id="e-chapter">Please choose your chapter.</p></div>
+        <div class="f" id="otherBox" hidden><label for="chapterOther">Your chapter's name</label><input id="chapterOther" maxlength="80"></div>
+        <div class="f half"><label for="position">Position <span>(optional)</span></label><input id="position" name="position" maxlength="80" autocomplete="organization-title"></div>
+        <div class="f half"><label for="code">Access code</label><input id="code" name="code" required autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="h-code"><p class="err" id="e-code">Please enter the access code.</p></div>
+        <p class="hint" id="h-code">The region shares the code with members, so only members can vote.</p>
+        <div class="f"><label for="comment">Remarks <span>(optional, other voters can read this)</span></label><textarea id="comment" maxlength="2000" rows="4"></textarea></div>
+        <p id="msg" role="status" aria-live="polite"></p>
+        <div class="acts"><button class="btn yellow" id="submit" type="submit">Submit my vote</button><button class="btn line" id="peek" type="button">See results</button></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="results" class="wrap" hidden tabindex="-1">
+    <h2 id="total"></h2>
+    <div class="res" id="bars"></div>
+    <h3 class="rh">Remarks</h3>
+    <div id="comments"></div>
+  </section>
 </main>
 
-<footer><div class="wrap">
-  Proposed by JCI Cebu for the JCI Central Visayas region. Colours and type follow the JCI Brand Guide v1.4 (2027). The JCI Philippines logo is the official file, used unaltered.
-  <br><a href="Collective-Vision-CV-2027-Proposal.pdf">Download the full proposal and brand kit (PDF)</a>
-</div></footer>
+<footer class="wrap"><p>Proposed by JCI Cebu for JCI Central Visayas. Colours and type follow the JCI Brand Guide v1.4 (2027). The JCI Philippines logo is the official file, unaltered. Product pictures are 3D renders, not photos. Meanings of the Bisaya words are how this proposal uses them.</p></footer>
 
-<script>
-const URL_ = "https://onxdrazvjfbddhopnvet.supabase.co/rest/v1/rpc/";
-const KEY = "sb_publishable_kHlXmivbipWFHeKJpRnMnw_Gxv8q0ia";
-const NAMES = {"1":"The Note","2":"The d","3":"The Seal","4":"One Line","5":"One Roof","6":"The Horizon"};
-const WORDS = {DUYOG:"Duyog",SUMPAY:"Sumpay",TAMBAYAYONG:"Tambayayong",LANTAW:"Lantaw",OTHER:"Other"};
-const $ = id => document.getElementById(id);
-const chapterSel = $("chapter"), other = $("chapterOther");
-chapterSel.addEventListener("change", () => { other.style.display = chapterSel.value === "__other" ? "block" : "none"; });
-const saved = JSON.parse(localStorage.getItem("cvv") || "{}");
-["name","position","code"].forEach(k => { if (saved[k]) $(k).value = saved[k]; });
-if (saved.chapter) { if ([...chapterSel.options].some(o => o.value === saved.chapter)) chapterSel.value = saved.chapter; else { chapterSel.value="__other"; other.style.display="block"; other.value=saved.chapter; } }
-
-async function rpc(fn, body){
-  const r = await fetch(URL_ + fn, {method:"POST", headers:{"apikey":KEY,"Content-Type":"application/json"}, body:JSON.stringify(body)});
-  const t = await r.text();
-  if (!r.ok) { let m = t; try { m = JSON.parse(t).message || t } catch(e){}; throw new Error(m); }
-  return JSON.parse(t);
-}
-function say(t, ok){ const m=$("msg"); m.textContent=t; m.className="msg " + (ok?"ok":"err"); }
-function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
-function friendly(e){ const m = e.message || ""; if (/wrong code/.test(m)) return "That access code isn't right. Check it with the region."; if (/closed/.test(m)) return "Voting is closed."; if (/name required/.test(m)) return "Please enter your name."; if (/chapter required/.test(m)) return "Please choose your chapter."; return "Something went wrong. Please try again."; }
-
-function render(d){
-  $("results").style.display = "block";
-  const n = d.total || 0;
-  $("total").textContent = n === 1 ? "1 vote so far." : n + " votes so far.";
-  const row = (label, v) => { const p = n ? Math.round(100 * v / n) : 0; return `<div class="bar"><span>${esc(label)}</span><div class="track"><div class="fill" style="width:${p}%"></div></div><span>${v}</span></div>`; };
-  $("bars").innerHTML = '<b style="color:var(--navy)">Logo</b>' + Object.keys(NAMES).map(k => row(NAMES[k], (d.choices||{})[k] || 0)).join("")
-   ;
-  const cs = d.comments || [];
-  $("comments").innerHTML = cs.length ? cs.map(c => `<div class="c"><div class="who">${esc(c.name)}</div><div class="meta">${esc(c.chapter)}${c.position ? " · " + esc(c.position) : ""} · voted ${esc(NAMES[c.choice]||"")}</div><p>${esc(c.comment)}</p></div>`).join("") : '<p class="lead">No remarks yet.</p>';
-}
-
-$("vote").addEventListener("submit", async e => {
-  e.preventDefault();
-  const picked = document.querySelector('input[name=choice]:checked'); const choice = picked && picked.value; const word = picked && picked.dataset.word;
-  const chapter = chapterSel.value === "__other" ? other.value.trim() : chapterSel.value;
-  if (!choice) return say("Please pick a logo in question 1.");
-  if ($("name").value.trim().length < 2) return say("Please enter your name.");
-  if (!chapter) return say("Please choose your chapter.");
-  if (!$("code").value.trim()) return say("Please enter the access code.");
-  const b = $("submit"); b.disabled = true; b.textContent = "Sending…";
-  try {
-    const d = await rpc("cvv_cast", {p_code:$("code").value, p_name:$("name").value, p_chapter:chapter, p_position:$("position").value, p_choice:choice, p_word:word, p_comment:$("comment").value});
-    localStorage.setItem("cvv", JSON.stringify({name:$("name").value, chapter, position:$("position").value, code:$("code").value}));
-    say("Thank you. Your vote is in. You can change it any time by voting again with the same name and chapter.", true);
-    render(d); $("results").scrollIntoView({behavior:"smooth"});
-  } catch(err){ say(friendly(err)); }
-  finally { b.disabled = false; b.textContent = "Submit my vote"; }
-});
-$("peek").addEventListener("click", async () => {
-  if (!$("code").value.trim()) return say("Enter the access code to see results.");
-  try { render(await rpc("cvv_results", {p_code:$("code").value})); $("results").scrollIntoView({behavior:"smooth"}); } catch(err){ say(friendly(err)); }
-});
-</script>
+<div class="dock" id="dock">
+  <fieldset><legend>Pick a logo</legend><div id="tiles"></div></fieldset>
+  <a class="btn yellow" href="#vote">Vote</a>
+</div>
+<script src="data.js"></script>
+<script src="mark.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
