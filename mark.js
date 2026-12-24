@@ -23,7 +23,11 @@ function perform(root, k){
     d.animate([{transform:"rotate(-34deg)", easing:"cubic-bezier(.6,0,.9,.5)"},{transform:"rotate(0deg)", offset:.45, easing:"ease-out"},{transform:"rotate(-15deg)", offset:.72, easing:"cubic-bezier(.6,0,.9,.5)"},{transform:"rotate(0deg)"}], {duration:800, fill:"both"});
     d.animate([{opacity:0},{opacity:1, offset:.08},{opacity:1, offset:.8},{opacity:0}], {duration:1900, fill:"both"});
     go(C, "scale(.96)", 480, 810); go(R, "translateY(75%)", 560, 960); hit = 1300; }
-  if (k === "beam"){ go(C, "translateX(-40%)", 520, 0); L.style.transformOrigin = "90% 100%"; R.style.transformOrigin = "10% 100%"; go(L, "rotate(16deg)", 620, 160); go(R, "rotate(-16deg)", 620, 160); n.style.transformOrigin = "50% 100%"; go(n, "scale(.15,0)", 620, 620); hit = 1050; }
+  if (k === "eye"){   /* the lid opens, the eye looks around once, then up and ahead */
+    const lid = document.createElementNS("http://www.w3.org/2000/svg", "path"); lid.setAttribute("d", B[k].espace); lid.setAttribute("fill", C.getAttribute("fill")); n.after(lid); lid.style.transformBox = "fill-box"; lid.style.transformOrigin = "50% 0%";
+    go(C, "translateX(-90px)", 480, 0); go(lid, "translateX(-90px)", 480, 0); go(L, "translateY(60%)", 520, 140); go(R, "translateY(60%)", 520, 260);
+    lid.animate([{transform:"none"},{transform:"scaleY(0)"}], {duration:420, delay:560, easing:"cubic-bezier(.3,0,.1,1)", fill:"both"});
+    n.animate([{transform:"translate(-26px,10px)", opacity:0},{transform:"translate(-26px,10px)", opacity:1, offset:.01},{transform:"translate(-26px,10px)", offset:.45},{transform:"none"}], {duration:760, delay:520, easing:"cubic-bezier(.5,0,.2,1)", fill:"backwards"}); hit = 1280; }
   if (k === "fifteen"){   /* the chapters come in one by one from all sides, then the shared panel lands on top */
     root.querySelectorAll(".p").forEach((e, i, all) => {
       e.style.transformBox = "fill-box"; e.style.transformOrigin = "50% 50%"; const last = i === all.length - 1, a = i * 2.4;
@@ -34,12 +38,12 @@ function perform(root, k){
 }
 /* One element lit, the rest quiet. Used to explain the logo part by part. */
 function lit(k, id){
-  const m = B[k], on = id === "ripple" || id === "rise" || id === "gap" || id === "d" || id === "s" || id === "you" ? "" : id, PALE = "#C6D3E4";
+  const m = B[k], on = id === "ripple" || id === "rise" || id === "gap" || id === "d" || id === "s" || id === "w" || id === "you" ? "" : id, PALE = "#C6D3E4";
   const grads = (m.lock.match(/<defs>.*?<\/defs>/) || [""])[0].replace(/id="/g, 'id="z'), fill = q => (m.lock.match(new RegExp(`class="p p${q}" fill="([^"]+)"`)) || [])[1]?.replace("url(#", "url(#z");
   const body = Object.entries(m.parts).map(([q, d]) => `<path fill-rule="evenodd" fill="${on.includes(q) ? fill(q) : PALE}" d="${d}"/>`).join("");
   const rings = m.rings.map((d, i) => `<path class="r" style="--i:${i}" d="${d}"/>`).join("");
   const [x1, y1] = m.top[0], [x2, y2] = m.top[1];
-  return `<svg viewBox="${pad(m, 34)}" aria-hidden="true">${grads}${id === "gap" ? `<path fill="${YEL}" d="${m.hull}"/>` : ""}${id === "d" ? `<path fill="${YEL}" d="${m.dspace}"/>` : ""}${id === "s" ? `<path fill="${YEL}" d="${m.dletter}"/>` : ""}${body}${id === "ripple" ? `<g fill="#1F4789" fill-opacity=".75">${rings}</g>` : on ? `<g fill="#fff" fill-opacity=".14">${rings}</g>` : ""}${id === "rise" ? `<path d="M${x1} ${y1 - 22}L${x2} ${y2 - 22}" stroke="${YEL}" stroke-width="16" stroke-linecap="round"/>` : ""}</svg>`;
+  return `<svg viewBox="${pad(m, 34)}" aria-hidden="true">${grads}${id === "gap" ? `<path fill="${YEL}" d="${m.hull}"/>` : ""}${id === "d" ? `<path fill="${YEL}" d="${m.dspace}"/>` : ""}${id === "w" ? `<path fill="${YEL}" d="${m.espace}"/>` : ""}${id === "s" ? `<path fill="${YEL}" d="${m.dletter}"/>` : ""}${body}${id === "ripple" ? `<g fill="#1F4789" fill-opacity=".75">${rings}</g>` : on ? `<g fill="#fff" fill-opacity=".14">${rings}</g>` : ""}${id === "rise" ? `<path d="M${x1} ${y1 - 22}L${x2} ${y2 - 22}" stroke="${YEL}" stroke-width="16" stroke-linecap="round"/>` : ""}</svg>`;
 }
 /* The Fifteen only: the whole logo, with one chapter's panel lit. Every panel can be pressed. */
 function litOne(k, i){
