@@ -17,10 +17,12 @@ function perform(root, k){
   if (k === "note"){ go(C, "scale(.6)", 460, 0, BACK); go(L, "translateY(60%)", 520, 160); go(R, "translateY(60%)", 520, 280); go(n, "translateY(-120%)", 460, 520, "cubic-bezier(.5,0,.8,.5)"); hit = 960;
     n.animate([{transform:"none"},{transform:"scale(1.08,.9)"},{transform:"none"}], {duration:260, delay:980, easing:"ease-out"}); }
   if (k === "dee"){ go(n, "translateY(40%) scale(.7)", 460, 0, BACK); go(C, "translateX(-55%)", 560, 300); go(L, "translateX(120%)", 560, 340); go(R, "translateX(120%)", 560, 430); }
-  if (k === "hidden"){   /* the d shows itself once, in yellow, then goes back to being a space */
+  if (k === "gavel"){   /* a yellow gavel taps twice, the C and V close in around it, and it stays as the space between them */
     const d = document.createElementNS("http://www.w3.org/2000/svg", "path"); d.setAttribute("d", B[k].dspace); d.setAttribute("fill", YEL); svg.insertBefore(d, svg.querySelector(".pC"));
-    d.animate([{opacity:0},{opacity:1, offset:.12},{opacity:1, offset:.72},{opacity:0}], {duration:1900, delay:0, fill:"both"}); d.style.transformBox = "fill-box"; d.style.transformOrigin = "50% 100%"; d.animate([{transform:"scale(.7)"},{transform:"none"}], {duration:420, easing:BACK});
-    go(C, "translateX(-45%)", 620, 300); go(R, "translateY(75%)", 620, 620); hit = 1250; }
+    d.style.transformBox = "fill-box"; d.style.transformOrigin = "38% 0%";
+    d.animate([{transform:"rotate(-34deg)", easing:"cubic-bezier(.6,0,.9,.5)"},{transform:"rotate(0deg)", offset:.45, easing:"ease-out"},{transform:"rotate(-15deg)", offset:.72, easing:"cubic-bezier(.6,0,.9,.5)"},{transform:"rotate(0deg)"}], {duration:800, fill:"both"});
+    d.animate([{opacity:0},{opacity:1, offset:.08},{opacity:1, offset:.8},{opacity:0}], {duration:1900, fill:"both"});
+    go(C, "scale(.96)", 480, 810); go(R, "translateY(75%)", 560, 960); hit = 1300; }
   if (k === "beam"){ go(C, "translateX(-40%)", 520, 0); L.style.transformOrigin = "90% 100%"; R.style.transformOrigin = "10% 100%"; go(L, "rotate(16deg)", 620, 160); go(R, "rotate(-16deg)", 620, 160); n.style.transformOrigin = "50% 100%"; go(n, "scale(.15,0)", 620, 620); hit = 1050; }
   if (k === "fifteen"){   /* the chapters come in one by one from all sides, then the shared panel lands on top */
     root.querySelectorAll(".p").forEach((e, i, all) => {
@@ -32,12 +34,12 @@ function perform(root, k){
 }
 /* One element lit, the rest quiet. Used to explain the logo part by part. */
 function lit(k, id){
-  const m = B[k], on = id === "ripple" || id === "rise" || id === "gap" || id === "d" || id === "you" ? "" : id, PALE = "#C6D3E4";
+  const m = B[k], on = id === "ripple" || id === "rise" || id === "gap" || id === "d" || id === "s" || id === "you" ? "" : id, PALE = "#C6D3E4";
   const grads = (m.lock.match(/<defs>.*?<\/defs>/) || [""])[0].replace(/id="/g, 'id="z'), fill = q => (m.lock.match(new RegExp(`class="p p${q}" fill="([^"]+)"`)) || [])[1]?.replace("url(#", "url(#z");
   const body = Object.entries(m.parts).map(([q, d]) => `<path fill-rule="evenodd" fill="${on.includes(q) ? fill(q) : PALE}" d="${d}"/>`).join("");
   const rings = m.rings.map((d, i) => `<path class="r" style="--i:${i}" d="${d}"/>`).join("");
   const [x1, y1] = m.top[0], [x2, y2] = m.top[1];
-  return `<svg viewBox="${pad(m, 34)}" aria-hidden="true">${grads}${id === "gap" ? `<path fill="${YEL}" d="${m.hull}"/>` : ""}${id === "d" ? `<path fill="${YEL}" d="${m.dspace}"/>` : ""}${body}${id === "ripple" ? `<g fill="#1F4789" fill-opacity=".75">${rings}</g>` : on ? `<g fill="#fff" fill-opacity=".14">${rings}</g>` : ""}${id === "rise" ? `<path d="M${x1} ${y1 - 22}L${x2} ${y2 - 22}" stroke="${YEL}" stroke-width="16" stroke-linecap="round"/>` : ""}</svg>`;
+  return `<svg viewBox="${pad(m, 34)}" aria-hidden="true">${grads}${id === "gap" ? `<path fill="${YEL}" d="${m.hull}"/>` : ""}${id === "d" ? `<path fill="${YEL}" d="${m.dspace}"/>` : ""}${id === "s" ? `<path fill="${YEL}" d="${m.dletter}"/>` : ""}${body}${id === "ripple" ? `<g fill="#1F4789" fill-opacity=".75">${rings}</g>` : on ? `<g fill="#fff" fill-opacity=".14">${rings}</g>` : ""}${id === "rise" ? `<path d="M${x1} ${y1 - 22}L${x2} ${y2 - 22}" stroke="${YEL}" stroke-width="16" stroke-linecap="round"/>` : ""}</svg>`;
 }
 /* The Fifteen only: the whole logo, with one chapter's panel lit. Every panel can be pressed. */
 function litOne(k, i){

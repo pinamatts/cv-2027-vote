@@ -3,6 +3,8 @@ const API = "https://onxdrazvjfbddhopnvet.supabase.co/rest/v1/rpc/", KEY = "sb_p
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 let cur = KEYS[0], timers = [], patterns = {}, sounds = {};
 
+/* The gavel took the third place on 24 Dec 2026. It votes under its own number, 6, so it can never be mixed up with the withdrawn Hidden d (3). */
+const bal = k => String(B[k].vote ?? B[k].n);
 const pic = (k, f = "symbol-colour") => `<img src="b/${k}/${f}.svg" alt="">`;
 
 async function pattern(k){ return patterns[k] ??= fetch(`b/${k}/pattern.svg`).then(r => r.text()); }
@@ -95,8 +97,8 @@ const plain = e => /wrong code/.test(e.message) ? "That access code is not right
 function results(d){
   const n = d.total || 0, ch = d.choices || {}, top = Math.max(0, ...Object.values(ch).map(Number)), R = id("results"); R.hidden = false;
   id("total").textContent = n === 1 ? "1 vote so far" : `${n} votes so far`;
-  id("bars").innerHTML = KEYS.map(k => { const v = +(ch[B[k].n] || 0); return `<div${v && v === top ? ' class="top"' : ""}><b>${B[k].name}</b><i style="--p:${top ? v / top : 0}">${v}</i></div>`; }).join("");
-  const nm = Object.fromEntries(KEYS.map(k => [B[k].n, B[k].name])), cs = d.comments || [];
+  id("bars").innerHTML = KEYS.map(k => { const v = +(ch[bal(k)] || 0); return `<div${v && v === top ? ' class="top"' : ""}><b>${B[k].name}</b><i style="--p:${top ? v / top : 0}">${v}</i></div>`; }).join("");
+  const nm = Object.fromEntries([["3", "The Hidden d (withdrawn)"], ...KEYS.map(k => [bal(k), B[k].name])]), cs = d.comments || [];
   id("comments").innerHTML = cs.length ? cs.map(c => `<div class="c"><b>${esc(c.name)}</b> <span>${esc(c.chapter)}${c.position ? ", " + esc(c.position) : ""}. Voted for ${esc(nm[c.choice] || "")}.</span><p>${esc(c.comment)}</p></div>`).join("") : "<p>No suggestions yet.</p>";
   R.scrollIntoView({behavior: calm ? "auto" : "smooth"}); R.focus({preventScroll:true});
 }
@@ -115,7 +117,7 @@ id("form").addEventListener("submit", async e => {
   if (bad){ bad.focus(); return say("Please fill in the marked fields.", true); }
   const m = B[cur], ch = chapter.value === "__other" ? other.value.trim() : chapter.value, b = id("submit"); b.disabled = true; b.textContent = "Sending"; say("");
   try {
-    const d = await rpc("cvv_cast", {p_code:id("code").value, p_name:id("name").value, p_chapter:ch, p_position:id("position").value, p_choice:String(m.n), p_word:m.WORD, p_comment:id("comment").value});
+    const d = await rpc("cvv_cast", {p_code:id("code").value, p_name:id("name").value, p_chapter:ch, p_position:id("position").value, p_choice:bal(cur), p_word:m.WORD, p_comment:id("comment").value});
     localStorage.setItem("cvv", JSON.stringify({name:id("name").value, chapter:ch, position:id("position").value, code:id("code").value}));
     say(`Thank you. Your vote for ${m.name} is in.`); results(d);
   } catch(err){ say(plain(err), true); } finally { b.disabled = false; b.textContent = "Submit my vote"; }
